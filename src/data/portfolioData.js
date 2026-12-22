@@ -1,14 +1,17 @@
 export const PROFILE = {
   name: "Gagandeep Singh",
   shortName: "Gagandeep",
-  roleHeadline: "AI Engineer Intern @ Mirai Alpha · Ex-IITK, IIT Kharagpur, IBM",
+  positioning: "AI Engineer | Agentic AI | LLM Systems | Production AI Engineering",
+  heroHeadlinePrefix: "Engineering Intelligent Systems That Solve ",
+  heroHeadlineAccent: "Real-World",
+  heroHeadlineSuffix: " Problems.",
+  summary:
+    "I build AI-powered products and intelligent systems, combining LLMs, agentic workflows, retrieval architectures and full-stack engineering to turn complex problems into production-ready solutions.",
   currentRole: "AI Engineer Intern @ Mirai Alpha (Bengaluru · Hybrid)",
-  researchRole: "3 Published Patents · Springer Nature Author",
+  researchRole: "Ex-IIT Kanpur · IIT Kharagpur · 3 Published Patents",
   degree: "B.Tech IT (2023–2027) · PSIT Kanpur · 8.2/10",
   location: "Kanpur / Bengaluru, India",
   email: "gagandeep455789@gmail.com",
-  summary:
-    "Research-driven AI Engineer building Go-To-Market (GTM) intelligence platforms, Signal Scout agents, deterministic RAG workflows, and hybrid deep learning systems. Currently AI Engineer Intern at Mirai Alpha, with 3 published Indian patents, a Springer Nature publication, and prior research/internships at IIT Kanpur, IIT Kharagpur, SmartBridge Indonesia, and IBM.",
   socials: {
     github: "https://github.com/gagandeepsingh76",
     linkedin: "https://www.linkedin.com/in/gagandeep1278/",
@@ -19,14 +22,214 @@ export const PROFILE = {
 };
 
 export const MARQUEE_SYSTEMS = [
-  "MIRAI ALPHA · AI ENGINEER INTERN",
-  "PATENT 202611121238 A · HYBRID METAHEURISTIC",
-  "PATENT 202611047897 A · BLT + CNN GENOMICS",
-  "PATENT 202511114123 A · DRIVER ALERT STEERING",
+  "CODESHERPA AI · AUTONOMOUS REPO INTELLIGENCE",
+  "SIGNAL SCOUT · MIRAI ALPHA GTM INTELLIGENCE",
+  "RAG CHATBOT · LANGCHAIN + FAISS",
+  "PSIT VIRTUAL LAB · 1,000+ USERS",
+  "DATASAGE AI · DETERMINISTIC ANALYST",
+  "BUILDWISE AI · SUPABASE PGVECTOR RAG",
+  "3 PUBLISHED INDIAN PATENTS",
   "SPRINGER NATURE LNEE · EACE 2025",
-  "IIT KHARAGPUR · AI/ML INTERN",
-  "IIT KANPUR · VR LAB PHASE III",
-  "HACKERRANK ORCHESTRATE · TOP 5% (#198/4094)",
+];
+
+export const FEATURED_PROJECTS = [
+  {
+    id: "codesherpa",
+    index: "01",
+    domain: "Repository Intelligence & Agentic Workflows",
+    title: "Codesherpa AI",
+    subtitle: "GitAgent-Powered Autonomous Repository Intelligence Platform",
+    problem:
+      "Onboarding onto unfamiliar codebases and understanding multi-module architectures requires hours of manual file traversal and tribal knowledge.",
+    built:
+      "An autonomous repository intelligence platform for architecture analysis, contributor onboarding, and AI-assisted codebase exploration.",
+    architectureDiagram:
+      "GitHub Repo ─▶ AST / File Graph Parser ─▶ FastAPI Agent Service ─▶ Next.js Explorer UI",
+    stack: ["Next.js", "TypeScript", "Python", "FastAPI", "GitAgent"],
+    decisions: [
+      "Separated repository ingestion and graph analysis in FastAPI from the Next.js TypeScript client to keep heavy parsing off the UI thread.",
+      "Structured analysis outputs into architectural summaries and contributor-focused exploration paths rather than generic single-turn chat.",
+    ],
+    llmIntegration:
+      "GitAgent-driven repository understanding workflows that map codebase structure into guided architectural explanations.",
+    backendDb:
+      "FastAPI backend orchestrating repository analysis endpoints and structured JSON payloads consumed by Next.js.",
+    deployment: "Frontend deployed on Vercel (codesherpaai.vercel.app); source on GitHub.",
+    liveUrl: "https://codesherpaai.vercel.app",
+    githubUrl: "https://github.com/gagandeepsingh76/Codesherpa-ai",
+  },
+  {
+    id: "rag-chatbot",
+    index: "02",
+    domain: "Retrieval-Augmented Generation",
+    title: "Context-Aware RAG AI Chatbot",
+    subtitle: "Grounded Document QA with LangChain & FAISS",
+    problem:
+      "Standard LLM chat interfaces hallucinate answers when queried against private, domain-specific documents not present in pretraining data.",
+    built:
+      "A context-aware RAG pipeline in Python using LangChain and FAISS for document ingestion, semantic indexing, and grounded response generation.",
+    architectureDiagram:
+      "Docs ─▶ Text Chunker ─▶ Embeddings ─▶ FAISS Vector Index ─▶ Top-K Context + Prompt ─▶ Grounded Answer",
+    stack: ["Python", "LangChain", "FAISS", "Embeddings", "Prompt Engineering"],
+    decisions: [
+      "Used recursive text chunking with overlap to preserve semantic boundaries across multi-paragraph technical documents.",
+      "Enforced context-only prompting and tracked retrieval limitations such as sensitivity to chunk size and lack of hybrid BM25 lexical fallback for exact-match queries.",
+    ],
+    llmIntegration:
+      "LangChain retrieval chain injecting top-k FAISS vector matches into structured prompts to constrain responses to retrieved context.",
+    backendDb:
+      "Local FAISS vector store persisting dense document embeddings for low-latency similarity search.",
+    deployment: "Python-based modular pipeline documented and showcased on LinkedIn.",
+    liveUrl: null,
+    githubUrl: "https://www.linkedin.com/in/gagandeep1278/details/projects/",
+  },
+  {
+    id: "signal-scout",
+    index: "03",
+    domain: "Production GTM & Market Intelligence",
+    title: "Signal Scout & AI Intelligence Systems",
+    subtitle: "Financial & Demand Signal Discovery at Mirai Alpha",
+    problem:
+      "Go-To-Market and investment teams need timely, structured signals from fragmented search trends and external market feeds rather than manual research.",
+    built:
+      "Signal Scout agent workflows and technical architecture for topic discovery, trend detection, demand intelligence, and source reliability evaluation.",
+    architectureDiagram:
+      "Search & Cloud Signals ─▶ Signal Scout Agent ─▶ Hybrid LLM Pipeline ─▶ PostgreSQL + Redis Cache",
+    stack: ["Python", "Agent Workflows", "PostgreSQL", "Redis", "System Design"],
+    decisions: [
+      "Designed hybrid agent workflows separating raw external API ingestion from LLM synthesis and trend classification.",
+      "Evaluated external data providers on API capabilities, licensing, and source reliability before pipeline integration.",
+    ],
+    llmIntegration:
+      "Agentic topic discovery and demand-signal synthesis turning unstructured market indicators into structured intelligence.",
+    backendDb:
+      "PostgreSQL for structured historical trend storage paired with Redis caching for low-latency context retention.",
+    deployment:
+      "In active development during AI Engineer Intern tenure at Mirai Alpha; architecture published on GitHub.",
+    liveUrl: null,
+    githubUrl:
+      "https://github.com/gagandeepsingh76/mirai-alpha-technical-architecture",
+  },
+  {
+    id: "psit-virtual-lab",
+    index: "04",
+    domain: "Full-Stack Product Engineering",
+    title: "PSIT Virtual Lab",
+    subtitle: "Interactive Cloud-Based Virtual Experiments Platform (1,000+ Users)",
+    problem:
+      "Engineering students needed accessible, structured access to interactive laboratory experiments and evaluation workflows outside physical lab hours.",
+    built:
+      "A complete full-stack web platform enabling 1,000+ users to run interactive virtual experiments with backend analytics and assessment workflows.",
+    architectureDiagram:
+      "React Client ─▶ Node.js / Python APIs ─▶ Experiment & Eval Engine ─▶ MongoDB",
+    stack: ["React", "Node.js", "Python", "MongoDB", "JavaScript"],
+    decisions: [
+      "Built a clean separation between interactive frontend lab modules and backend evaluation/analytics endpoints.",
+      "Prioritized responsive, low-friction UX so students could complete experiments reliably across campus and home networks.",
+    ],
+    llmIntegration: "Full-stack product engineering (non-LLM core simulation & evaluation workflows).",
+    backendDb:
+      "MongoDB storing user progress, experiment submissions, and evaluation analytics served via Node.js and Python services.",
+    deployment: "Live in production on Vercel (psit-virtual-lab.vercel.app).",
+    liveUrl: "https://psit-virtual-lab.vercel.app/",
+    githubUrl: null,
+  },
+];
+
+export const AI_CAPABILITIES = [
+  {
+    category: "Agentic AI",
+    summary: "Designing stateful, tool-using agents with deterministic verification.",
+    skills: [
+      { name: "AI Agents", level: "Production" },
+      { name: "Multi-Agent Workflows", level: "Project" },
+      { name: "Workflow Orchestration", level: "Production" },
+      { name: "Tool Calling & Structured Output", level: "Project" },
+      { name: "LangGraph", level: "Familiar" },
+    ],
+  },
+  {
+    category: "LLM Engineering",
+    summary: "Building grounded retrieval pipelines and disciplined prompt architectures.",
+    skills: [
+      { name: "Retrieval-Augmented Generation (RAG)", level: "Production" },
+      { name: "LangChain", level: "Project" },
+      { name: "Embeddings & Vector Search (FAISS / pgvector)", level: "Project" },
+      { name: "Prompt Engineering", level: "Production" },
+      { name: "LLM Integration (OpenAI / Gemini / Claude)", level: "Production" },
+      { name: "Context Management", level: "Production" },
+    ],
+  },
+  {
+    category: "AI Infrastructure",
+    summary: "Backend services, caching, data persistence, and cloud deployment.",
+    skills: [
+      { name: "FastAPI", level: "Production" },
+      { name: "PostgreSQL", level: "Production" },
+      { name: "Redis", level: "Production" },
+      { name: "API Development & Backend Architecture", level: "Production" },
+      { name: "Cloud Deployment (Vercel / Render / OCI)", level: "Production" },
+      { name: "Docker", level: "Familiar" },
+      { name: "CI/CD", level: "Familiar" },
+    ],
+  },
+  {
+    category: "Applied AI",
+    summary: "Core ML, deep learning, vision, and research-grade experimentation.",
+    skills: [
+      { name: "Python", level: "Production" },
+      { name: "Machine Learning", level: "Production" },
+      { name: "Deep Learning (PyTorch / TensorFlow)", level: "Project" },
+      { name: "NLP", level: "Project" },
+      { name: "Computer Vision (OpenCV / CNNs / ViTs)", level: "Project" },
+      { name: "Generative AI", level: "Production" },
+    ],
+  },
+];
+
+export const ENGINEERING_PHILOSOPHY = [
+  {
+    title: "System Architecture & Scalability",
+    detail:
+      "Treat LLMs as one component inside a well-typed backend. Separate ingestion, retrieval, inference, and persistence so each layer scales and fails independently.",
+  },
+  {
+    title: "Reliable Agent Orchestration",
+    detail:
+      "Prefer bounded, inspectable agent steps—like Plan, Execute, Verify in DataSage AI—over unconstrained loops that silently compound errors.",
+  },
+  {
+    title: "Memory & Context Management",
+    detail:
+      "Pair relational stores (PostgreSQL) with low-latency caches (Redis) and scoped vector retrieval (pgvector/FAISS) so agents retain relevant state without context bloat.",
+  },
+  {
+    title: "Security & Responsible Data Handling",
+    detail:
+      "Enforce role-based access control, sandboxed code execution, confirmation-gated actions, and strict jurisdiction/tenant filtering on retrieved documents.",
+  },
+  {
+    title: "Evaluation & Reliability",
+    detail:
+      "Verify LLM outputs against deterministic computation, schema validation, and explicit source grounding before surfacing claims to end users.",
+  },
+  {
+    title: "Observability & Monitoring",
+    detail:
+      "Log intermediate reasoning traces, retrieval hits, and execution latencies so failures in multi-step pipelines are debuggable rather than opaque.",
+  },
+  {
+    title: "Inference Efficiency & Cost Optimisation",
+    detail:
+      "Cache repeated lookups in Redis, chunk documents thoughtfully, and route deterministic tasks to Python or SQL instead of spending LLM tokens.",
+  },
+];
+
+export const CREDIBILITY_HIGHLIGHTS = [
+  { label: "DSA & Problem Solving", value: "650+ Problems · 4★ HackerRank" },
+  { label: "Indian Patents", value: "3 Published Applications" },
+  { label: "Research Publication", value: "Springer Nature LNEE (EACE '25)" },
+  { label: "HackerRank Orchestrate", value: "Rank #198 / 4,094 (Top 5%)" },
 ];
 
 export const PATENTS = [
@@ -36,8 +239,8 @@ export const PATENTS = [
       "Adaptive Hybrid Metaheuristic Optimization Framework for Parameter Selection",
     status: "Published Indian Patent · Issued Nov 27, 2026 (Filed Oct 9, 2026)",
     summary:
-      "Integrates five metaheuristic optimizers—PSO, GWO, WOA, GA, and HHO—under an Adaptive Supervisory Controller that dynamically shifts algorithm selection based on convergence behavior to prevent premature convergence in ML preprocessing and image enhancement.",
-    tags: ["Co-Inventor", "PSO / GWO / WOA / GA / HHO", "Supervisory Control"],
+      "Co-inventor. Integrates PSO, GWO, WOA, GA, and HHO under an Adaptive Supervisory Controller that dynamically adjusts algorithm selection based on convergence behavior.",
+    tags: ["Co-Inventor", "Metaheuristic Optimization", "Supervisory Control"],
     url: "https://drive.google.com/file/d/1RSlEdXS1qHUZMNnWKhP5QssraRD07IAS/view?usp=sharing",
   },
   {
@@ -46,7 +249,7 @@ export const PATENTS = [
       "Adaptive DNA Sequence Analysis Using Entropy-Driven Byte Latent Transformer (BLT) and CNN Fusion for Clinical Antibiotic Resistance Prediction",
     status: "Published in Indian Patent Journal · Issued May 22, 2026",
     summary:
-      "Combines Byte Latent Transformer (BLT), CNNs, and Shannon entropy-based dynamic genomic patching for accurate, low-cost, interpretable clinical antibiotic resistance prediction.",
+      "Combines Byte Latent Transformer (BLT), CNNs, and Shannon entropy-based dynamic genomic patching for interpretable clinical antibiotic resistance prediction.",
     tags: ["Byte Latent Transformer", "CNN Fusion", "Genomics AI"],
     url: "https://drive.google.com/file/d/1DecTXE6ZdkgAFf80ubH9dnJOWbcpIbpI/view?usp=sharing",
   },
@@ -55,8 +258,8 @@ export const PATENTS = [
     title: "Driver Alert System Integrated into a Steering Wheel",
     status: "Published Indian Patent · Issued Jan 9, 2026",
     summary:
-      "Steering-wheel-integrated real-time safety system monitoring driver hand presence via touch and pressure sensors to trigger immediate alerts under unsafe driving conditions (TechExpo 2025 Excellent Grade).",
-    tags: ["Embedded Sensors", "Real-Time Safety", "Hardware-Software"],
+      "Co-inventor. Steering-wheel-integrated real-time safety system monitoring driver hand presence via touch and pressure sensors (TechExpo 2025 Excellent Grade).",
+    tags: ["Embedded Sensors", "Real-Time Safety", "Co-Inventor"],
     url: "https://drive.google.com/file/d/1luOdBpsmXj7duqHTvtDQiHiKXjaxGI3j/view?usp=sharing",
   },
 ];
@@ -68,7 +271,7 @@ export const PUBLICATIONS = [
       "Transformer-Enhanced CNN Framework for Automated Skin Cancer Classification",
     date: "Aug 2, 2026 · Proceedings of EACE 2025",
     summary:
-      "Cross-architectural benchmark of Convolutional Neural Networks (CNNs) and Vision Transformers (ViTs) under unified preprocessing and optimization regimes to advance automated benign vs. malignant skin lesion classification.",
+      "Cross-architectural benchmark of Convolutional Neural Networks (CNNs) and Vision Transformers (ViTs) under unified training and preprocessing regimes for automated skin lesion classification.",
     tags: ["Springer Nature", "Vision Transformers", "CNN", "Medical AI"],
     url: "https://link.springer.com/chapter/10.1007/978-3-032-27343-7_35",
   },
@@ -93,7 +296,7 @@ export const LINKEDIN_POSTS = [
     date: "Oct 2026",
     title: "HackerRank Orchestrate — Rank #198 / 4,094 Participants",
     summary:
-      "Placed in the top 5% globally in the HackerRank Orchestrate AI agents and autonomous workflows challenge.",
+      "Placed in the top 5% in the HackerRank Orchestrate AI agents and autonomous workflows challenge.",
     url: "https://www.linkedin.com/feed/update/urn:li:activity:7523065670750789632/",
   },
   {
@@ -102,61 +305,6 @@ export const LINKEDIN_POSTS = [
     summary:
       "Started building AI-powered GTM Intelligence, Signal Scout Agents, and demand intelligence systems in Bengaluru.",
     url: "https://www.linkedin.com/feed/update/urn:li:activity:7516592974441648128/",
-  },
-];
-
-export const FLAGSHIP_SYSTEMS = [
-  {
-    id: "datasage",
-    index: "01",
-    domain: "Agentic Data Intelligence",
-    title: "DataSage AI",
-    subtitle: "Plan, Execute, Verify & Explain for CSV & Excel",
-    description:
-      "An agentic data research analyst that decomposes analytical questions into deterministic Python execution steps, verifies intermediate outputs, and produces evidence-grounded insights without hallucinated arithmetic.",
-    architecture: [
-      "Deterministic sandboxed code execution paired with LLM planning",
-      "Self-verification loop cross-checking computed tables before synthesis",
-      "Traceable reasoning steps linking every claim to exact dataset slices",
-    ],
-    stack: ["Python", "Agentic Workflows", "LLM Orchestration", "Vercel"],
-    liveUrl: "https://data-sage-ai-rho.vercel.app",
-    githubUrl: "https://github.com/gagandeepsingh76/DataSage-AI",
-  },
-  {
-    id: "clinical",
-    index: "02",
-    domain: "Healthcare AI Infrastructure",
-    title: "Canonical Clinical Intelligence",
-    subtitle: "Fragmented Medical Records to Queryable Clinical Data",
-    description:
-      "AI-powered clinical intelligence platform engineered to ingest heterogeneous healthcare records, normalize entities into a canonical schema, and expose structured, queryable clinical context.",
-    architecture: [
-      "Multi-stage ingestion normalizing unstructured clinical notes and labs",
-      "Canonical entity mapping for reliable downstream retrieval and auditing",
-      "Structured query layer built for low-latency clinical inspection",
-    ],
-    stack: ["Python", "NLP", "Clinical Schemas", "Full-Stack"],
-    liveUrl: "https://canonical-clinical-intelligence.vercel.app",
-    githubUrl:
-      "https://github.com/gagandeepsingh76/canonical-clinical-intelligence",
-  },
-  {
-    id: "buildwise",
-    index: "03",
-    domain: "Domain-Grounded RAG",
-    title: "BuildWise AI",
-    subtitle: "Jurisdiction-Aware Construction & Building Code Advisor",
-    description:
-      "Retrieval-augmented regulatory advisor that answers building code and compliance queries scoped to specific jurisdictions, backed by FastAPI services, Next.js, and Supabase pgvector.",
-    architecture: [
-      "Jurisdiction-filtered vector retrieval preventing cross-region code leaks",
-      "FastAPI backend with structured citation grounding",
-      "Supabase pgvector persistence for project compliance sessions",
-    ],
-    stack: ["Python", "FastAPI", "Supabase pgvector", "Next.js"],
-    liveUrl: "https://buildwise-ai-two.vercel.app",
-    githubUrl: "https://github.com/gagandeepsingh76/buildwise-ai",
   },
 ];
 
@@ -208,7 +356,7 @@ export const EXPERIENCES = [
   },
   {
     company: "IEEE PSIT Student Branch",
-    role: "Student Researcher and Chair",
+    role: "Research Associate and Chair",
     duration: "Jul 2025 – Feb 2026",
     location: "PSIT Kanpur · On-site",
     current: false,
@@ -228,20 +376,10 @@ export const EXPERIENCES = [
     ],
   },
   {
-    company: "Edunet Foundation (AICTE × IBM SkillsBuild)",
-    role: "Front End Web Development Intern",
-    duration: "Jun 2025 – Oct 2025",
-    location: "Remote",
-    current: false,
-    highlights: [
-      "Built accessible, responsive web interfaces using HTML5, CSS3, and component-driven UI best practices.",
-    ],
-  },
-  {
     company: "IBM (PBEL Virtual Internship)",
     role: "Generative AI Intern",
     duration: "May 2025 – Jul 2025",
-    location: "Remote · ₹4,000 Stipend",
+    location: "Remote",
     current: false,
     highlights: [
       "Completed IBM Developer Skills Network PBEL Virtual Internship in Generative AI with hands-on prompt engineering and evaluation projects.",
@@ -260,6 +398,15 @@ export const PROJECTS = [
     githubUrl: "https://github.com/gagandeepsingh76/DataSage-AI",
   },
   {
+    title: "BuildWise AI",
+    category: "ai-agents",
+    description:
+      "Jurisdiction-aware construction and building code advisor using RAG, FastAPI, Next.js, and Supabase pgvector.",
+    techStack: ["Python", "FastAPI", "RAG", "Next.js", "Supabase"],
+    liveUrl: "https://buildwise-ai-two.vercel.app",
+    githubUrl: "https://github.com/gagandeepsingh76/buildwise-ai",
+  },
+  {
     title: "Canonical Clinical Intelligence",
     category: "ai-agents",
     description:
@@ -270,15 +417,6 @@ export const PROJECTS = [
       "https://github.com/gagandeepsingh76/canonical-clinical-intelligence",
   },
   {
-    title: "BuildWise AI",
-    category: "ai-agents",
-    description:
-      "Jurisdiction-aware construction and building code advisor using RAG, FastAPI, Next.js, and Supabase pgvector.",
-    techStack: ["Python", "FastAPI", "RAG", "Next.js", "Supabase"],
-    liveUrl: "https://buildwise-ai-two.vercel.app",
-    githubUrl: "https://github.com/gagandeepsingh76/buildwise-ai",
-  },
-  {
     title: "AI Code Grading Portal",
     category: "ai-agents",
     description:
@@ -286,6 +424,15 @@ export const PROJECTS = [
     techStack: ["TypeScript", "Gemini AI", "Sandbox Execution", "Next.js"],
     liveUrl: "https://ai-code-grading-portal.vercel.app",
     githubUrl: "https://github.com/gagandeepsingh76/ai-code-grading-portal",
+  },
+  {
+    title: "Adaptive Learning AI",
+    category: "ai-agents",
+    description:
+      "AI-powered adaptive learning platform with personalized roadmap generation, RAG-based chat, and progress tracking using FastAPI, Next.js, Gemini, and ChromaDB.",
+    techStack: ["FastAPI", "Next.js", "ChromaDB", "Gemini"],
+    liveUrl: "https://adaptive-learning-ai-psi.vercel.app",
+    githubUrl: "https://github.com/gagandeepsingh76/Adaptive-Learning-AI",
   },
   {
     title: "ParcelPilot AI Support Agent",
@@ -306,6 +453,16 @@ export const PROJECTS = [
     liveUrl: "https://artist-intelligence-recommendation.vercel.app",
     githubUrl:
       "https://github.com/gagandeepsingh76/artist-intelligence-recommendation-system",
+  },
+  {
+    title: "TrackFlow AI Analytics Platform",
+    category: "fullstack",
+    description:
+      "Full-stack user analytics platform featuring event tracking, session analytics, user journeys, heatmaps, and MongoDB-backed event storage.",
+    techStack: ["TypeScript", "MongoDB", "Real-Time Analytics"],
+    liveUrl: "https://causalfunnel-user-analytics-web.vercel.app",
+    githubUrl:
+      "https://github.com/gagandeepsingh76/TrackFlow-AI-Real-Time-User-Analytics-Platform",
   },
   {
     title: "ALT Legal Aid Platform",
@@ -352,22 +509,6 @@ export const PROJECTS = [
       "https://github.com/gagandeepsingh76/Virtual-Reality-Labs-IIT-Kanpur.git",
   },
   {
-    title: "Cloud-Based Virtual Labs Platform",
-    category: "fullstack",
-    description:
-      "Secure and scalable platform used by 1,000+ users to perform interactive virtual experiments with backend analytics and evaluation workflows.",
-    techStack: ["React", "Node.js", "Python", "MongoDB"],
-    liveUrl: "https://psit-virtual-lab.vercel.app/",
-  },
-  {
-    title: "Arogyaverse",
-    category: "fullstack",
-    description:
-      "Health-focused platform integrating AI and blockchain technologies for personalized health insights and secure medical data management.",
-    techStack: ["Python", "AI", "Blockchain", "React.js"],
-    liveUrl: "https://arogyaverse-six.vercel.app/",
-  },
-  {
     title: "Lung & Colon Cancer Classification",
     category: "ml-vision",
     description:
@@ -375,24 +516,6 @@ export const PROJECTS = [
     techStack: ["Deep Learning", "Histopathology", "Streamlit"],
     githubUrl:
       "https://github.com/gagandeepsingh76/lung-colon-cancer-classification",
-  },
-  {
-    title: "DermaScanML",
-    category: "ml-vision",
-    description:
-      "Machine learning model for early detection and classification of skin cancer using medical imaging and predictive analytics.",
-    techStack: ["Python", "Medical Imaging", "Predictive ML"],
-    githubUrl:
-      "https://github.com/gagandeepsingh76/DermaScanML-Dermatology-Scan-ML.git",
-  },
-  {
-    title: "Mirai Alpha Technical Architecture",
-    category: "ai-agents",
-    description:
-      "System architecture for AI infrastructure and investment intelligence pipelines.",
-    techStack: ["System Design", "AI Infrastructure", "Mermaid"],
-    githubUrl:
-      "https://github.com/gagandeepsingh76/mirai-alpha-technical-architecture",
   },
 ];
 
@@ -494,80 +617,12 @@ export const CERTIFICATIONS = [
     skills: ["Data Analysis", "Python", "Pandas"],
   },
   {
-    title: "Yuva AI For ALL",
-    issuer: "IndiaAI / AISECT LEARN",
-    date: "Feb 2026",
-    credentialId: "ngvzLz9YSv",
-    driveLink: "https://www.linkedin.com/in/gagandeep1278/details/certifications/",
-    skills: ["Applied AI", "AI Literacy"],
-  },
-  {
     title: "AI Literacy",
     issuer: "IBM",
     date: "Nov 2025",
     credentialId: null,
     driveLink: "https://www.credly.com/go/9mUI7wWs",
     skills: ["AI Concepts", "Responsible AI"],
-  },
-  {
-    title: "Artificial Intelligence Fundamentals",
-    issuer: "IBM",
-    date: "Sep 2025",
-    credentialId: null,
-    driveLink:
-      "https://www.credly.com/badges/127cac15-cf46-4974-93bf-922ae4c65b7c",
-    skills: ["AI", "ML Algorithms"],
-  },
-  {
-    title: "Python Programming",
-    issuer: "HCL GUVI",
-    date: "Jul 2025",
-    credentialId: "79uc612vUS7487h552",
-    driveLink:
-      "https://drive.google.com/file/d/105w3D1nwnkMXtia0kT68i7bA1KcSBIYz/view?usp=sharing",
-    skills: ["Python", "OOP", "MySQL"],
-  },
-];
-
-export const SKILL_GROUPS = [
-  {
-    group: "AI, LLMs & Machine Learning",
-    items: [
-      "Python",
-      "PyTorch",
-      "TensorFlow",
-      "Scikit-learn",
-      "RAG & pgvector / FAISS",
-      "Agentic Workflows",
-      "OpenCV & Vision Transformers",
-      "OpenCLIP / BLIP",
-      "Quantum ML",
-    ],
-  },
-  {
-    group: "Full-Stack & APIs",
-    items: [
-      "TypeScript",
-      "JavaScript",
-      "React & Next.js",
-      "FastAPI",
-      "Node.js",
-      "Tailwind CSS",
-      "GSAP & ScrollTrigger",
-      "Three.js",
-    ],
-  },
-  {
-    group: "Cloud, Data & Systems",
-    items: [
-      "PostgreSQL & Redis",
-      "Oracle Cloud (OCI)",
-      "Supabase",
-      "MongoDB & MySQL",
-      "Linux & Bash",
-      "Git & GitHub",
-      "C++ / Java / C#",
-    ],
   },
 ];
 

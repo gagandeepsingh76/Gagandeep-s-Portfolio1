@@ -1,8 +1,8 @@
 import { useEffect, useRef } from "react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
-import { ArrowUpRight, Code2 } from "lucide-react";
-import { FLAGSHIP_SYSTEMS } from "../data/portfolioData.js";
+import { ArrowUpRight, Code2, Cpu, Database, GitBranch } from "lucide-react";
+import { FEATURED_PROJECTS } from "../data/portfolioData.js";
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -16,16 +16,15 @@ export default function FlagshipScene() {
     if (reduced) return;
 
     const ctx = gsap.context(() => {
-      gsap.utils.toArray(".flagship-card").forEach((card) => {
+      gsap.utils.toArray(".case-study-card").forEach((card) => {
         gsap.from(card, {
-          y: 44,
+          y: 36,
           opacity: 0,
-          scale: 0.97,
-          duration: 0.8,
+          duration: 0.75,
           ease: "power3.out",
           scrollTrigger: {
             trigger: card,
-            start: "top 84%",
+            start: "top 85%",
             once: true,
           },
         });
@@ -38,78 +37,112 @@ export default function FlagshipScene() {
   const handleCardMove = (e) => {
     const card = e.currentTarget;
     const rect = card.getBoundingClientRect();
-    const x = e.clientX - rect.left;
-    const y = e.clientY - rect.top;
-    card.style.setProperty("--mx", `${x}px`);
-    card.style.setProperty("--my", `${y}px`);
+    card.style.setProperty("--mx", `${e.clientX - rect.left}px`);
+    card.style.setProperty("--my", `${e.clientY - rect.top}px`);
   };
 
   return (
     <section id="flagship" ref={sectionRef} className="section-pad">
       <div className="container">
         <h2 className="section-title">
-          Flagship <span className="serif-italic">Systems</span>
+          Featured <span className="serif-italic">Engineering</span> Case
+          Studies
         </h2>
         <p className="section-lead">
-          Production-grade agentic workflows, clinical data normalization, and
-          jurisdiction-scoped retrieval architectures engineered for verifiable
-          accuracy.
+          Four core systems selected for architectural depth across autonomous
+          repository intelligence, grounded RAG retrieval, financial/demand
+          signal pipelines, and full-stack product delivery.
         </p>
 
         <div className="flagship-list">
-          {FLAGSHIP_SYSTEMS.map((sys) => (
+          {FEATURED_PROJECTS.map((proj) => (
             <article
-              key={sys.id}
-              className="flagship-card spotlight-card"
+              key={proj.id}
+              className="case-study-card spotlight-card"
               onMouseMove={handleCardMove}
             >
-              <div className="flagship-index tabular">{sys.index}</div>
-
-              <div>
-                <div className="flagship-domain">{sys.domain}</div>
-                <h3 className="flagship-title">{sys.title}</h3>
-                <p className="flagship-subtitle">{sys.subtitle}</p>
-                <p className="flagship-desc">{sys.description}</p>
-                <div className="tag-row">
-                  {sys.stack.map((t) => (
-                    <span key={t} className="tech-tag">
-                      {t}
-                    </span>
-                  ))}
+              <div className="case-header">
+                <div className="case-title-group">
+                  <span className="flagship-index tabular">{proj.index}</span>
+                  <div>
+                    <div className="flagship-domain">{proj.domain}</div>
+                    <h3 className="flagship-title">{proj.title}</h3>
+                    <p className="flagship-subtitle" style={{ marginBottom: 0 }}>
+                      {proj.subtitle}
+                    </p>
+                  </div>
                 </div>
-              </div>
 
-              <div className="arch-box">
-                <h4>System Architecture</h4>
-                <ul className="arch-list">
-                  {sys.architecture.map((line, i) => (
-                    <li key={i}>{line}</li>
-                  ))}
-                </ul>
                 <div className="link-row">
-                  {sys.liveUrl && (
+                  {proj.liveUrl && (
                     <a
                       className="inline-link"
-                      href={sys.liveUrl}
+                      href={proj.liveUrl}
                       target="_blank"
                       rel="noopener noreferrer"
                     >
-                      Live System
+                      Live Demo
                       <ArrowUpRight size={14} />
                     </a>
                   )}
-                  {sys.githubUrl && (
+                  {proj.githubUrl && (
                     <a
                       className="inline-link"
-                      href={sys.githubUrl}
+                      href={proj.githubUrl}
                       target="_blank"
                       rel="noopener noreferrer"
                     >
                       <Code2 size={14} />
-                      Source
+                      Repository
                     </a>
                   )}
                 </div>
+              </div>
+
+              <div className="arch-diagram-bar">
+                <GitBranch size={15} style={{ color: "var(--accent-teal)", flexShrink: 0 }} />
+                <code>{proj.architectureDiagram}</code>
+              </div>
+
+              <div className="case-grid">
+                <div className="case-block">
+                  <h4>Problem Statement</h4>
+                  <p>{proj.problem}</p>
+                  <h4 style={{ marginTop: 16 }}>What I Built</h4>
+                  <p>{proj.built}</p>
+                </div>
+
+                <div className="case-block">
+                  <h4>Key Engineering Decisions</h4>
+                  <ul className="arch-list" style={{ marginBottom: 0 }}>
+                    {proj.decisions.map((d, i) => (
+                      <li key={i}>{d}</li>
+                    ))}
+                  </ul>
+                </div>
+
+                <div className="case-block">
+                  <h4>
+                    <Cpu size={13} style={{ marginRight: 6, verticalAlign: "-2px" }} />
+                    AI / LLM Integration
+                  </h4>
+                  <p>{proj.llmIntegration}</p>
+                  <h4 style={{ marginTop: 14 }}>
+                    <Database size={13} style={{ marginRight: 6, verticalAlign: "-2px" }} />
+                    Backend &amp; Deployment
+                  </h4>
+                  <p>
+                    {proj.backendDb} <strong>Deployment:</strong> {proj.deployment}
+                  </p>
+                </div>
+              </div>
+
+              <div className="tag-row" style={{ marginTop: 18 }}>
+                {proj.stack.map((t) => (
+                  <span key={t} className="tech-tag">
+                    {t}
+                  </span>
+                ))}
               </div>
             </article>
           ))}

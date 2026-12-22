@@ -3,11 +3,12 @@ import { ArrowUpRight, Menu, X } from "lucide-react";
 import { PROFILE } from "../data/portfolioData.js";
 
 const NAV_ITEMS = [
-  { label: "Flagship Systems", target: "#flagship" },
+  { label: "Featured Systems", target: "#flagship" },
+  { label: "AI Capabilities", target: "#capabilities" },
+  { label: "Engineering Philosophy", target: "#philosophy" },
   { label: "Experience", target: "#experience" },
-  { label: "Projects", target: "#projects" },
-  { label: "Research & Patents", target: "#research" },
-  { label: "Certifications", target: "#certifications" },
+  { label: "Projects Archive", target: "#projects" },
+  { label: "Patents & Research", target: "#research" },
   { label: "Contact", target: "#contact" },
 ];
 

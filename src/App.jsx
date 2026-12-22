@@ -7,6 +7,8 @@ import CursorSpotlight from "./components/CursorSpotlight.jsx";
 import HeroScene from "./components/HeroScene.jsx";
 import SignalPipelineScene from "./components/SignalPipelineScene.jsx";
 import FlagshipScene from "./components/FlagshipScene.jsx";
+import CapabilitiesScene from "./components/CapabilitiesScene.jsx";
+import PhilosophyScene from "./components/PhilosophyScene.jsx";
 import ExperienceScene from "./components/ExperienceScene.jsx";
 import ProjectsEditorialScene from "./components/ProjectsEditorialScene.jsx";
 import ResearchAndCertsScene from "./components/ResearchAndCertsScene.jsx";
@@ -79,8 +81,10 @@ export default function App() {
       <Navbar isLight={isLightHeader} onNavigate={handleNavigate} />
       <main>
         <HeroScene onNavigate={handleNavigate} />
-        <SignalPipelineScene />
         <FlagshipScene />
+        <SignalPipelineScene />
+        <CapabilitiesScene />
+        <PhilosophyScene />
         <ExperienceScene />
         <ProjectsEditorialScene />
         <ResearchAndCertsScene />
