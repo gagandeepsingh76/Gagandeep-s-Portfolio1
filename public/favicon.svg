@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <rect width="64" height="64" rx="16" fill="#07090e"/>
+  <rect x="4" y="4" width="56" height="56" rx="13" fill="none" stroke="#2dd4bf" stroke-opacity="0.45" stroke-width="2"/>
+  <text x="50%" y="54%" dominant-baseline="middle" text-anchor="middle" fill="#f8fafc" font-family="system-ui, sans-serif" font-weight="700" font-size="26">GS</text>
+</svg>

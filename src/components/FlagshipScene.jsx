@@ -17,17 +17,21 @@ export default function FlagshipScene() {
 
     const ctx = gsap.context(() => {
       gsap.utils.toArray(".case-study-card").forEach((card) => {
-        gsap.from(card, {
-          y: 36,
-          opacity: 0,
-          duration: 0.75,
-          ease: "power3.out",
-          scrollTrigger: {
-            trigger: card,
-            start: "top 85%",
-            once: true,
-          },
-        });
+        gsap.fromTo(
+          card,
+          { y: 18, opacity: 0.92 },
+          {
+            y: 0,
+            opacity: 1,
+            duration: 0.6,
+            ease: "power2.out",
+            scrollTrigger: {
+              trigger: card,
+              start: "top 95%",
+              once: true,
+            },
+          }
+        );
       });
     }, el);
 

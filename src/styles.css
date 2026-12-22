@@ -85,18 +85,31 @@ button:focus-visible {
   pointer-events: none;
 }
 
+section[id],
+footer[id] {
+  scroll-margin-top: 84px;
+}
+
 /* Floating Adaptive Navbar */
 .site-header {
   position: fixed;
-  top: 18px;
-  left: 50%;
-  transform: translateX(-50%);
-  width: min(1280px, calc(100vw - 32px));
+  top: 0;
+  left: 0;
+  right: 0;
   z-index: 120;
   display: flex;
   align-items: center;
   justify-content: space-between;
-  pointer-events: none;
+  padding: 14px max(20px, calc((100vw - 1240px) / 2));
+  background: rgba(7, 9, 14, 0.78);
+  backdrop-filter: blur(16px);
+  border-bottom: 1px solid rgba(148, 163, 184, 0.12);
+  transition: background 0.25s ease, border-color 0.25s ease;
+}
+
+.site-header.is-light {
+  background: rgba(245, 246, 248, 0.88);
+  border-bottom-color: var(--border-light);
 }
 
 .header-group {
@@ -309,6 +322,7 @@ button:focus-visible {
   font-style: italic;
   font-weight: 400;
   color: var(--accent-teal);
+  padding-right: 0.1em;
 }
 
 .hero-summary {
@@ -920,12 +934,18 @@ button:focus-visible {
   .editorial-zone {
     padding: 76px 0;
   }
+  .projects-grid,
   .research-grid,
   .patents-grid,
   .posts-grid,
   .certs-grid,
   .skills-grid {
     grid-template-columns: 1fr;
+  }
+  .arch-diagram-bar code {
+    white-space: normal;
+    word-break: break-word;
+    line-height: 1.6;
   }
   .timeline-list {
     padding-left: 18px;

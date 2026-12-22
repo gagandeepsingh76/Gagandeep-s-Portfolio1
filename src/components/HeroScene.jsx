@@ -186,14 +186,14 @@ export default function HeroScene({ onNavigate }) {
             <h1 className="hero-display">
               <span className="word-mask">
                 <span className="hero-word">{PROFILE.heroHeadlinePrefix}</span>
-              </span>
+              </span>{" "}
               <span className="word-mask">
                 <span className="hero-word serif-accent">
                   {PROFILE.heroHeadlineAccent}
                 </span>
-              </span>
+              </span>{" "}
               <span className="word-mask">
-                <span className="hero-word">{PROFILE.heroHeadlineSuffix}</span>
+                <span className="hero-word">{PROFILE.heroHeadlineSuffix.trim()}</span>
               </span>
             </h1>
 

@@ -54,8 +54,8 @@ export const FEATURED_PROJECTS = [
       "GitAgent-driven repository understanding workflows that map codebase structure into guided architectural explanations.",
     backendDb:
       "FastAPI backend orchestrating repository analysis endpoints and structured JSON payloads consumed by Next.js.",
-    deployment: "Frontend deployed on Vercel (codesherpaai.vercel.app); source on GitHub.",
-    liveUrl: "https://codesherpaai.vercel.app",
+    deployment: "Source repository on GitHub (Codesherpa-ai).",
+    liveUrl: null,
     githubUrl: "https://github.com/gagandeepsingh76/Codesherpa-ai",
   },
   {
@@ -479,7 +479,6 @@ export const PROJECTS = [
     description:
       "Dual-stream ML architecture combining CNNs (EfficientNet) and LSTMs with real-time video preprocessing and ASCII representation for deepfake detection.",
     techStack: ["PyTorch", "OpenCV", "EfficientNet", "LSTM"],
-    liveUrl: "https://ascii-deepfake-detection.netlify.app/",
     githubUrl: "https://github.com/gagandeepsingh76/DEEPFAKE-DETECTOR",
   },
   {
